@@ -13,10 +13,11 @@ app.use(cors({
     origin: [
         'http://localhost:3000',
         'http://localhost:5173',
-        'https://online-xerox-frontend-git-main-pratik-s-projects-b0541803.vercel.app'
+        'https://online-xerox-frontend.vercel.app'
     ],
     credentials: true,
 }));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
