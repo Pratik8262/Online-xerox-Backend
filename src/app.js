@@ -9,14 +9,26 @@ const supabase = require('./db');
 const app = express();
 
 // Middleware
+const allowedOrigins = [
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://online-xerox-frontend.vercel.app",
+];
+
 app.use(cors({
-    origin: [
-        'http://localhost:3000',
-        'http://localhost:5173',
-        'https://online-xerox-frontend.vercel.app'
-    ],
-    credentials: true,
+    origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+
+        // ✅ allow Vercel preview domains too
+        if (origin.endsWith(".vercel.app")) return callback(null, true);
+
+        if (allowedOrigins.includes(origin)) return callback(null, true);
+
+        return callback(new Error("Not allowed by CORS: " + origin));
+    },
+    credentials: true
 }));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
