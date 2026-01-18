@@ -13,7 +13,7 @@ app.use(cors({
     origin: [
         'http://localhost:3000',
         'http://localhost:5173',
-        'https://online-xerox-mvp.vercel.app'
+        'https://online-xerox-frontend-git-main-pratik-s-projects-b0541803.vercel.app'
     ],
     credentials: true,
 }));
